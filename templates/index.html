@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RepoRadar</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Collapsible report sections */
+        .report-content {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .report-content.show {
+            display: block;
+        }
+
+        /* Metric cards */
+        .metric-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">🩺 RepoRadar</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>RepoRadar</h1>
+        <p>Analyze GitHub repositories for bugs, security issues, and code quality using AI.</p>
+
+        <form method="post" action="/analyze">
+            <input type="text" name="repo_url" placeholder="Paste GitHub Repo URL here..." required>
+            <button type="submit">Analyze Repository</button>
+        </form>
+    </div>
+
+    {% if report %}
+    <!-- Metrics Dashboard -->
+    <div class="dashboard">
+        <div class="metric-card bug" onclick="toggleSection('bugs-section')">
+            <h3>🐞 Bugs</h3>
+            <p>{{ bugs }}</p>
+        </div>
+        <div class="metric-card security" onclick="toggleSection('security-section')">
+            <h3>🔒 Security</h3>
+            <p>{{ security }}</p>
+        </div>
+        <div class="metric-card smell" onclick="toggleSection('smells-section')">
+            <h3>⚠️ Code Smells</h3>
+            <p>{{ smells }}</p>
+        </div>
+        <div class="metric-card health" onclick="toggleSection('health-section')">
+            <h3>⭐ Health Score</h3>
+            <p>{{ score }}/100</p>
+        </div>
+        <div class="metric-card improvements" onclick="toggleSection('improvements-section')">
+            <h3>🛠 Improvements</h3>
+        </div>
+    </div>
+
+    <!-- Collapsible Sections -->
+    <div id="bugs-section" class="report-content">
+        <h2>🐞 Bugs Details</h2>
+        {% for file, data in file_reports.items() %}
+        {% if data.bugs %}
+        <h3>{{ file }}</h3>
+        <ul>
+            {% for b in data.bugs %}
+            <li>{{ b }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div id="security-section" class="report-content">
+        <h2>🔒 Security Details</h2>
+        {% for file, data in file_reports.items() %}
+        {% if data.security %}
+        <h3>{{ file }}</h3>
+        <ul>
+            {% for s in data.security %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div id="smells-section" class="report-content">
+        <h2>⚠️ Code Smells Details</h2>
+        {% for file, data in file_reports.items() %}
+        {% if data.smells %}
+        <h3>{{ file }}</h3>
+        <ul>
+            {% for s in data.smells %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div id="health-section" class="report-content">
+        <h2>⭐ Health Score Summary</h2>
+        <p>Overall Health Score: {{ score }}/100</p>
+    </div>
+
+    <div id="improvements-section" class="report-content">
+        <h2>🛠 Improvements</h2>
+        {% for file, data in file_reports.items() %}
+        {% if data.improvements %}
+        <h3>{{ file }}</h3>
+        <ul>
+            {% for i in data.improvements %}
+            <li>{{ i }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    {% endif %}
+
+    <script>
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            section.classList.toggle('show');
+        }
+    </script>
+
+</body>
+
+</html>

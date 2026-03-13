@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+gitpython
+nbformat
+matplotlib
+pillow
+python-dotenv
+groq
+requests
+pandas
+plotly

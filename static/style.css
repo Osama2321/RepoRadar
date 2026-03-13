@@ -1,0 +1,152 @@
+body {
+    margin: 0;
+    font-family: Segoe UI;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+}
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #cbd5f5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: white;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    margin-top: 120px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #94a3b8;
+    margin-bottom: 40px;
+}
+
+.hero input {
+    width: 400px;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+.hero button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    background: #6366f1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: #4f46e5;
+    transform: scale(1.05);
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 80px;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    width: 180px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.metric-card p {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.bug {
+    border-top: 4px solid #ef4444;
+}
+
+.security {
+    border-top: 4px solid #f59e0b;
+}
+
+.smell {
+    border-top: 4px solid #22c55e;
+}
+
+.health {
+    border-top: 4px solid #6366f1;
+}
+
+/* Section */
+
+.section-title {
+    text-align: center;
+    margin-top: 80px;
+}
+
+/* File report */
+
+.report {
+    width: 70%;
+    margin: auto;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
+}
+
+.report h3 {
+    color: #a5b4fc;
+}
+
+.report ul {
+    padding-left: 20px;
+}
+
+.report li {
+    margin-bottom: 5px;
+}

@@ -63,8 +63,10 @@ Follow these instructions to get RepoRadar running locally:
 1. Clone the repository
 git clone https://github.com/<your-username>/RepoRadar.git
 cd RepoRadar
+
 2. Create a virtual environment
 python -m venv venv
+
 3. Activate the virtual environment
 
 Windows
@@ -74,12 +76,18 @@ venv\Scripts\activate
 Mac/Linux
 
 source venv/bin/activate
+
 4. Install dependencies
+
 pip install -r requirements.txt
+
 5. Set environment variables
+
 export GROQ_API_KEY='your_api_key_here'   # Mac/Linux
 set GROQ_API_KEY='your_api_key_here'      # Windows
+
 6. Run the application
+
 python main.py
 
 Open your browser and navigate to http://127.0.0.1:5000 to access RepoRadar.
